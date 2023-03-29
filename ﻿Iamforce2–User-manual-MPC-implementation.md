@@ -18,8 +18,8 @@
 |PLAY||PLAY|
 |OVERDUB||SAVE|
 |COPY||COPY|
-|QLINK|_For MPC having only 4 knobs, you must  _| KNOBS |
-||_first touch a knob, and press the QLKINK button _| |
+|QLINK|_For MPC having only 4 knobs, you must_| KNOBS |
+||_first touch a knob, and press the QLKINK button_| |
 ||_to switch between banks 1-4 and 5-8._| |
 |NOTE REPEAT||ARP|
 |16 LEVEL||NOTE|
@@ -30,9 +30,9 @@
 |BANK C||STEP SEQ|
 |BANK D||CLIP|
 |BANK A/B||ASSIGN A/B|
-|MINUS|Navigation pads mode||
-|PLUS|Column and solo - mute mode||
-|PLUS + MINUS|Change solo/mute/stop clips/rec arm||
+|MINUS|_Navigation pads mode_||
+|PLUS|_Column and solo - mute mode_||
+|PLUS + MINUS|_Change solo/mute/stop clips/rec arm_||
 
 ### Pads navigation mode : MINUS key + PAD
 
@@ -44,7 +44,7 @@
 
 ### Columns modes : PLUS + PAD
 
-_Holding **PLUS** and press **MINUS** will cycle between modes SOLO (blue) MUTE (orange) STOP CLIP (green) REC ARM (red) _
+_Holding **PLUS** and press **MINUS** will cycle between modes SOLO (blue) MUTE (orange) STOP CLIP (green) REC ARM (red)_
 
 |TRACK 1 | 2 | 3 | 4 |
 |:---:|:---:|:---:|:---:| 
