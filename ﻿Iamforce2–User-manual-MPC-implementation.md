@@ -46,9 +46,9 @@
 
 _Holding **PLUS** and press **MINUS** will cycle between modes SOLO (blue) MUTE (orange) STOP CLIP (green) REC ARM (red)_
 
-|TRACK 1 | 2 | 3 | 4 |
+|Select TRACK 1 | 2 | 3 | 4 |
 |:---:|:---:|:---:|:---:| 
-|Mode 1| 2 | 3 | 4 |
-|**TRACK 5** | **6** | **7** | **8** |
-|Mode 5| 6 | 7 | 8 |
+|Select Mode track 1| 2 | 3 | 4 |
+|**Select TRACK 5** | **6** | **7** | **8** |
+|Select Mode track 5| 6 | 7 | 8 |
 
