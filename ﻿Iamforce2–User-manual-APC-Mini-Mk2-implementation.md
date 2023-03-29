@@ -1,10 +1,8 @@
-﻿Iamforce2 – User manual
+# ﻿Iamforce2 – User manual
 
 (c) TheKikGen, 2023
 
-Akai APC Mini Mk2implementation
-
-
+## Akai APC Mini Mk2 implementation
 
 
 |**APC Mini key combination**|**Function**|<p>**Akai Force key or action**</p><p>**(SHIFT Action)**</p>|
