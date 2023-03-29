@@ -8,6 +8,6 @@ Midi implementations :
 * [Akai APC Mini Mk2]()
 * [Akai APC Key 25 Mk2]()
 * [Novation Launchpad Mini Mk3](https://github.com/TheKikGen/MPCLiveXplore-libs/wiki/%EF%BB%BFIamforce2%E2%80%93User-manual-Launchpad-Mini-MK3-implementation)
-* [Novation Launchpad X]()
+* [Novation Launchpad X](https://github.com/TheKikGen/MPCLiveXplore-libs/wiki/%EF%BB%BFIamforce2%E2%80%93User-manual-Launchpad-X-implementation)
 * [The KikGen Labs KIKPAD LPMK3 emulation]()
 
