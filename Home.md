@@ -2,5 +2,12 @@
 
 ## IamForce2 User Manual:
 
-* [MPC implementation](https://github.com/TheKikGen/MPCLiveXplore-libs/wiki/%EF%BB%BFIamforce2%E2%80%93User-manual-MPC-implementation)
+Midi implementations :
+
+* [Akai MPCs](https://github.com/TheKikGen/MPCLiveXplore-libs/wiki/%EF%BB%BFIamforce2%E2%80%93User-manual-MPC-implementation)
+* [Akai APC Mini Mk2]()
+* [Akai APC Key 25 Mk2]()
 * [Novation Launchpad Mini Mk3](https://github.com/TheKikGen/MPCLiveXplore-libs/wiki/%EF%BB%BFIamforce2%E2%80%93User-manual-Launchpad-Mini-MK3-implementation)
+* [Novation Launchpad X]()
+* [The KikGen Labs KIKPAD LPMK3 emulation]()
+
