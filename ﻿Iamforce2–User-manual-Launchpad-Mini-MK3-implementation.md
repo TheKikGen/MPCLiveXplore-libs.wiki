@@ -2,7 +2,7 @@
 
 (c) TheKikGen, 2023
 
-## Launchpad Mini MK3 implementation
+## Novation Launchpad Mini MK3 implementation
 
 
 |**LPMK3 key combination**|**Function**|**Akai Force key or action**|
