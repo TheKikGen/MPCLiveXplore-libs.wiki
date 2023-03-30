@@ -1,6 +1,7 @@
 # Welcome to the MPCLiveXplore-libs wiki!
 
 ## IamForce2 User Manual:
+[![iamforce video](https://img.youtube.com/vi/Ivp53UNk8ck/0.jpg)](https://www.youtube.com/watch?v=Ivp53UNk8ck) 
 
 IamForce allows your MPC to become a Force.  IamForce2 is an entirely rewritten version of the first version of IamForce, and now supports several midi devices with a plugin system.  A new standalone mode is also available if you haven't any external controller. 
 
