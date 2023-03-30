@@ -18,7 +18,7 @@ ssh root@192.168.2.25 echo "TKGL_DOER+= iamforce2@APCMINIMK2>>/media/TKGL_BOOTST
 ssh root@192.168.2.25 reboot
 ```
 
-Your MPC will reboot, and Iamforce2 should start !
+Your MPC will reboot, and Iamforce2 should start !  
 Note, you can change "APCMINIMK2" by "NONE" if you are not using any controller, or by any other driver ID (LPMK3 for example, for the Launchpad Mini MK3".
 
 ### Midi implementations :
