@@ -54,7 +54,7 @@ _Holding **PLUS** and press **MINUS** will cycle between modes SOLO (blue) MUTE 
 
 ### IamForce Midi Control Change list
 
-You can control some of the Force functions and special macros with Control Change commands from any midi controller connected to your MPC.  To do that, you need to send a specific CC#/parameter value event and route it to the on channel 16 of the "TKGL Midi_(controller name)" midi out port.
+You can control some of the Force functions and special macros with Control Change commands from any midi controller connected to your MPC.  To do that, you need to send a specific CC#/parameter value event and route it to the channel 16 of the "TKGL Midi_(controller name)" midi out port.
 When the CC parameter value is : 
 * 0   : that will send an "off" event (ex : button released)
 * 1   : that will send on/off events (ex : button pressed and released)
