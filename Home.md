@@ -4,9 +4,9 @@
 
 ### Installation
 
-Pre-requisite : 
-. to have a sd card or a usb key of at least 4Go . 
-. Knowing the IP address of your MPC (see preferences)
+Pre-requisite :  
+* to have a sd card or a usb key of at least 4Go . 
+* Knowing the IP address of your MPC (see preferences)
 
 1. Download the latest version of the bootstrap [here](https://drive.google.com/drive/folders/16tqhdznLIwpyl2uw8BjkqHjZw-EEpEF1)
 2. Flash the image on your sd card. NB : this one will be entirely erased. I recommend the use of a tool like [Etcher](https://www.balena.io/etcher), which will avoid you to make mistakes.
