@@ -2,7 +2,7 @@
 
 (c) TheKikGen, 2023
 
-## Akai APC Mini Mk2 implementation
+## Akai APC Mini Mk2 implementation (id=APCMINIMK2)
 
 
 |**APC Mini key combination**|**Function**|<p>**Akai Force key or action**</p><p>**(SHIFT Action)**</p>|
