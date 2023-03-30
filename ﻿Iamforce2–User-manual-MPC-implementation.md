@@ -52,7 +52,7 @@ _Holding **PLUS** and press **MINUS** will cycle between modes SOLO (blue) MUTE 
 |**Select TRACK 5** | **6** | **7** | **8** |
 |Select Mode track 5| 6 | 7 | 8 |
 
-### Control change
+### IamForce Midi Control Changes
 
 You can control some of the Force functions and special macros with Control Change commands.  
 To that, you need to send a specific CC# and value on channel 16 of the "TKGL Midi_(controller name)" midi out port.
