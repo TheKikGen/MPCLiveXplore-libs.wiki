@@ -50,7 +50,7 @@ If you are a Windows user, I really recommend to use [WinSCP](https://winscp.net
 
 Driver Ids :
 * NONE : IamForce2 whithout a controller
-* APCINIMK2 : IamForce2 using the Akai APC Mini mk2 controller
+* APCMINIMK2 : IamForce2 using the Akai APC Mini mk2 controller
 * APCKEY25MK2 : IamForce2 using the Akai APC Key 25 mk2 controller
 * LPMK3 : IamForce2 using the Novation Launchpad mini mk3 controller
 * LPX : IamForce2 using the Novation Launchpad X controller
