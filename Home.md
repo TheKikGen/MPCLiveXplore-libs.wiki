@@ -30,6 +30,15 @@ ssh root@(your MPC ip address) reboot
 Your MPC will reboot, and Iamforce2 should start !  
 Note that you can change "APCMINIMK2" by "NONE" if you are not using any controller, or by any other driver ID, e.g. LPMK3 for example, for the Launchpad Mini MK3.
 
+If you have some trouble, you can display the content of the doer_list file with :
+
+```
+ssh root@(your MPC ip address) 'cat /media/TKGL_BOOTSTRAP/tkgl_bootstrap_[ProjectData]/doer_list'
+```
+
+If you are a Windows user, I really recommend to use [WinSCP](https://winscp.net/eng/download.php) utility to browse your MPC directories easily.
+
+
 ### Midi controllers implementations :
 
 * [Akai MPCs](https://github.com/TheKikGen/MPCLiveXplore-libs/wiki/%EF%BB%BFIamforce2%E2%80%93User-manual-MPC-implementation)
