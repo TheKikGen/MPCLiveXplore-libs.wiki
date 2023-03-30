@@ -22,7 +22,7 @@ ssh root@(your MPC ip address) reboot
 Your MPC will reboot, and Iamforce2 should start !  
 Note that you can change "APCMINIMK2" by "NONE" if you are not using any controller, or by any other driver ID (LPMK3 for example, for the Launchpad Mini MK3".
 
-### Midi implementations :
+### Midi controllers implementations :
 
 * [Akai MPCs](https://github.com/TheKikGen/MPCLiveXplore-libs/wiki/%EF%BB%BFIamforce2%E2%80%93User-manual-MPC-implementation)
 * [Akai APC Mini Mk2](https://github.com/TheKikGen/MPCLiveXplore-libs/wiki/%EF%BB%BFIamforce2%E2%80%93User-manual-APC-Mini-Mk2-implementation)
