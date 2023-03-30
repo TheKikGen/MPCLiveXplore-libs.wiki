@@ -14,6 +14,7 @@ Pre-requisite :
 * Knowing the IP address of your MPC (see preferences)
 
 Steps :
+
 1. Download the latest version of the bootstrap [here](https://drive.google.com/drive/folders/16tqhdznLIwpyl2uw8BjkqHjZw-EEpEF1)
 2. Flash the image on your sd card. NB : this one will be entirely erased. I recommend the use of a tool like [Etcher](https://www.balena.io/etcher), which will avoid you to make mistakes.
 3. Once the image is flashed, start your MPC without inserting the card for the moment
