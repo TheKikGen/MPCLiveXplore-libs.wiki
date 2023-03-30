@@ -10,8 +10,7 @@ Pre-requisite : to have a sd card or a usb key of at least 4Go .
 2. Flash the image on your sd card. NB : this one will be entirely erased. I recommend the use of a tool like [Etcher](https://www.balena.io/etcher), which will avoid you to make mistakes.
 3. Once the image is flashed, start your MPC without inserting the card for the moment
 4. For Iamforce2 to run correctly, you must have the latest MPC firmware.  Once your MPC has started, insert the card, and update the firmware with the latest version of the tkgl ssh image present on the sdcard (unless you have already done so) by choosing update from USB.
-5. Your MPC will restart, and you should see a "The KikGen Labs" logo appear quickly. You now have an SSH connection.  
-By default the bootstrap will only display the logo. We need to tell it that we also want to run IamForce2.  To do this, you will have to modify the launch script, to add the corresponding module.  Open a command line on your computer, and type the following command (be careful to type a space before "iamforce2": 
+5. Your MPC will restart, and you should see a "The KikGen Labs" logo appear quickly. You now have an SSH connection. By default the bootstrap will only display the logo. We need to tell it that we also want to run IamForce2.  To do this, you will have to modify the launch script, to add the corresponding module.  Open a command line on your computer, and type the following command (be careful to type a space before "iamforce2": 
 
 ```
 ssh root@192.168.2.25 echo "TKGL_DOER+= iamforce2@APCMINIMK2>>/media/TKGL_BOOTSTRAP/tkgl_bootstrap_[ProjectData]/doer_list"`
