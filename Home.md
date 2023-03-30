@@ -20,7 +20,7 @@ ssh root@(your MPC ip address) reboot
 ```
 
 Your MPC will reboot, and Iamforce2 should start !  
-Note that you can change "APCMINIMK2" by "NONE" if you are not using any controller, or by any other driver ID (LPMK3 for example, for the Launchpad Mini MK3".
+Note that you can change "APCMINIMK2" by "NONE" if you are not using any controller, or by any other driver ID, e.g. LPMK3 for example, for the Launchpad Mini MK3".
 
 ### Midi controllers implementations :
 
@@ -30,6 +30,16 @@ Note that you can change "APCMINIMK2" by "NONE" if you are not using any control
 * [Novation Launchpad Mini Mk3](https://github.com/TheKikGen/MPCLiveXplore-libs/wiki/%EF%BB%BFIamforce2%E2%80%93User-manual-Launchpad-Mini-MK3-implementation)
 * [Novation Launchpad X](https://github.com/TheKikGen/MPCLiveXplore-libs/wiki/%EF%BB%BFIamforce2%E2%80%93User-manual-Launchpad-X-implementation)
 * [The KikGen Labs KIKPAD LPMK3 emulation]()
+
+Driver Ids :
+* NONE : ImaForce2 whithout a controller
+* APCINIMK2 : Akai APC Mini mk2 controller
+* APCKEY25MK2 : Akai APC Key 25 mk2 controller
+* LPMK3 : Novation Launchpad mini mk3 controller
+* LPX : Novation Launchpad X controller
+* KIKPADMK3 : The KikGen Labs KIKPAD LPMK3 emulation
+
+
 
 ## IamForce2 developper Manual:
 
