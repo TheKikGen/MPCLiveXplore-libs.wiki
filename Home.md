@@ -36,7 +36,7 @@ If you have some trouble, you can display the content of the doer_list file with
 ssh root@(your MPC ip address) 'cat /media/TKGL_BOOTSTRAP/tkgl_bootstrap_[ProjectData]/doer_list'
 ```
 
-If you are a Windows user, I really recommend to use [WinSCP](https://winscp.net/eng/download.php) utility to browse your MPC directories easily.
+If you are a Windows user, I really recommend to use [WinSCP](https://winscp.net/eng/download.php) SSH utility to browse and explore your MPC directories easily, like you do with the file explorer. On other systems, like Linux, Thunar is able to browse the MPC at "sftp://root@(MPC ip address)".
 
 
 ### Midi controllers implementations :
