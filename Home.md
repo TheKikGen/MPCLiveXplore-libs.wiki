@@ -23,7 +23,7 @@ Steps :
 Open a command line on your computer, and type the following commands (be careful to type the space before "iamforce2"): 
 
 ```
-ssh root@(your MPC ip address) 'echo TKGL_DOER+=\" iamforce2@APCMINIMK2\">>/media/TKGL_BOOTSTRAP/tkgl_bootstrap_[ProjectData]/doer_list'
+ssh root@(your MPC ip address) 'echo TKGL_DOER=\"playlogo iamforce2@APCMINIMK2\">>/media/TKGL_BOOTSTRAP/tkgl_bootstrap_[ProjectData]/doer_list'
 ssh root@(your MPC ip address) reboot
 ```
 
