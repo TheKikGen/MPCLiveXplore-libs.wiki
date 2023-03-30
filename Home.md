@@ -32,12 +32,12 @@ Note that you can change "APCMINIMK2" by "NONE" if you are not using any control
 * [The KikGen Labs KIKPAD LPMK3 emulation]()
 
 Driver Ids :
-* NONE : ImaForce2 whithout a controller
-* APCINIMK2 : Akai APC Mini mk2 controller
-* APCKEY25MK2 : Akai APC Key 25 mk2 controller
-* LPMK3 : Novation Launchpad mini mk3 controller
-* LPX : Novation Launchpad X controller
-* KIKPADMK3 : The KikGen Labs KIKPAD LPMK3 emulation
+* NONE : IamForce2 whithout a controller
+* APCINIMK2 : IamForce2 using the Akai APC Mini mk2 controller
+* APCKEY25MK2 : IamForce2 using the Akai APC Key 25 mk2 controller
+* LPMK3 : IamForce2 using the Novation Launchpad mini mk3 controller
+* LPX : IamForce2 using the Novation Launchpad X controller
+* KIKPADMK3 : IamForce2 using the KikGen Labs KIKPAD LPMK3 emulation
 
 
 
