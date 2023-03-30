@@ -7,7 +7,7 @@
 
 |**APC Mini key combination**|**Function**|<p>**Akai Force key or action**</p><p>**(SHIFT Action)**</p>|
 | :-: | :-: | :-: |
-|RIGHT (SSM)|The RIGHT key is reserved to STOP SOLO MUTE MODE (SSM). When holded, the 2 column  lines are showed at the bottom of the pad matrix, so you can select a track and mute/solo/rec arm/stop clip with pads of the second line.  See Force documentation for further informations.  |(none)|
+|RIGHT (SSM)|The RIGHT key is reserved to STOP SOLO MUTE MODE (SSM). When holded, the 2 column  lines are shown at the bottom of the pad matrix, so you can select a track and mute/solo/rec arm/stop clip with pads of the second line.  See Force documentation for further informations.  |(none)|
 |LEFT||EDIT|
 |DOWN||DELETE|
 |UP||COPY|
