@@ -18,13 +18,18 @@ Steps :
 1. Download the latest sdcard img of the bootstrap [here](https://drive.google.com/drive/folders/16tqhdznLIwpyl2uw8BjkqHjZw-EEpEF1)
 2. Flash the image on your sd card. NB : this one will be entirely erased. I recommend the use of a tool like [Etcher](https://www.balena.io/etcher), which will avoid you to make mistakes.
 3. Once the image is flashed, start your MPC without inserting the card for the moment
-4. For Iamforce2 to run correctly, you must have the latest MPC firmware.  Once your MPC has started, insert the card, and update the firmware with the latest version of the tkgl ssh image present on the sdcard (unless you have already done so) by choosing update from USB.
+4. For Iamforce2 to run correctly, you must have the latest MPC firmware.  Once your MPC has started, insert the card, and update the firmware with the latest version of the tkgl ssh image present on the sdcard (unless you have already done so) by choosing update from USB.  After a successful uodate, it is recommended to delete the update image from the sdcard to save space. 
 5. Your MPC will restart, and you should see a "The KikGen Labs" logo appear quickly. You now have an SSH connection. By default the bootstrap will only display the logo. We need to tell it that we also want to run IamForce2.  To do this, you will have to modify the launch script, to add the corresponding module.  
 Open a command line on your computer, and type the following commands (be careful to type the space before "iamforce2"): 
 
 ```
 ssh root@(your MPC ip address) 'echo TKGL_DOER=\"playlogo iamforce2@APCMINIMK2\">>/media/TKGL_BOOTSTRAP/tkgl_bootstrap_[ProjectData]/doer_list'
 ssh root@(your MPC ip address) reboot
+```
+Eventually, delete the tkgl ssh update image file with the following command : 
+
+```
+ssh root@(your MPC ip address) rm /media/TKGL_BOOTSTRAP/mpc-*.tkglssh-update.img
 ```
 
 Your MPC will reboot, and Iamforce2 should start !  
@@ -38,6 +43,13 @@ ssh root@(your MPC ip address) 'cat /media/TKGL_BOOTSTRAP/tkgl_bootstrap_[Projec
 
 If you are a Windows user, I really recommend to use [WinSCP](https://winscp.net/eng/download.php) SSH utility to browse and explore your MPC directories easily, like you do with the file explorer. On other systems, like Linux, Thunar is able to browse the MPC at "sftp://root@(MPC ip address)".
 
+### Updating an existing bootstrap installation
+
+It is not necessary to download again the smarcard image file.  The bootstrap can be updated directly from the Github repository with the following command line.  Save all your current work before launching that script as the MPC application will be stopped, and the system will reboot at the end of the procedure.  Your doer_list file will be preserved. 
+
+```
+ssh root@(your mpc ip) "sh /media/TKGL_BOOTSTRAP/tkgl_bootstrap_[ProjectData]/modules/mod_bootstrap_update/tkgl_mod_bootstrap_update.sh force"
+```
 
 ### Midi controllers implementations :
 
