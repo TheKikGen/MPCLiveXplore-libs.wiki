@@ -61,12 +61,14 @@ ssh root@(your mpc ip) "sh /media/TKGL_BOOTSTRAP/tkgl_bootstrap_[ProjectData]/mo
 * [The KikGen Labs KIKPAD LPMK3 emulation]()
 
 Driver Ids :
-* NONE : IamForce2 whithout a controller
-* APCMINIMK2 : IamForce2 using the Akai APC Mini mk2 controller
-* APCKEY25MK2 : IamForce2 using the Akai APC Key 25 mk2 controller
-* LPMK3 : IamForce2 using the Novation Launchpad mini mk3 controller
-* LPX : IamForce2 using the Novation Launchpad X controller
-* KIKPADMK3 : IamForce2 using the KikGen Labs KIKPAD LPMK3 emulation
+* NONE : IamForce2 whithout any controller
+* APCMINIMK2 : Akai APC Mini mk2 controller
+* APCKEY25MK2 : Akai APC Key 25 mk2 controller
+* LPMK3 : Novation Launchpad mini mk3 controller
+* LPX : Novation Launchpad X controller
+* LPPROMK3 : Novation Launchpad Pro Mk3 controller
+* LPMK2 : Novation Launchpad Mk2 controller
+* KIKPADMK3 : The KikGen Labs KIKPAD (Smartpad) LPMK3 emulation
 
 ### IamForce Midi Control Change list
 
