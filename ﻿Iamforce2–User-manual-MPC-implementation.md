@@ -57,6 +57,6 @@ _Holding **PLUS** and press **MINUS** will cycle between modes SOLO (blue) MUTE 
 
 The Force has 8 knobs.  For MPCS with only 4 knobs, a special mode is implemented with the Q-LINK button.
 
-. To select Bank 1, knobs 1-4, simply touch one of the 4 knobs.  The ed Qlink is switched off. 
-. To select Bank 2, knobs 4 to 8, hold down one of the knobs and press the Qlink button. The LED lights up, and the knobs now control the knobs of Force 4 to 8. To return to Bank 1, hold a knob, and press Qlink.
+. To select Bank 1, knobs 1-4, simply touch one of the 4 knobs.  The Qlink led is switched off. 
+. To select Bank 2, knobs 4 to 8, hold down one of the knobs and press the Qlink button. The Qlink LED #1 lights up, and the MPC knobs now control the Force knobs 4 to 8. To return to Bank 1, hold a knob, and press Qlink.
 . To generate the stand "knob" behaviour, untouch any knob, and press/hold Qlink.
