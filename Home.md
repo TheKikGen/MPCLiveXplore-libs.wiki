@@ -55,7 +55,7 @@ ssh root@(your mpc ip) "sh /media/TKGL_BOOTSTRAP/tkgl_bootstrap_[ProjectData]/mo
 
 * [Akai MPCs](https://github.com/TheKikGen/MPCLiveXplore-libs/wiki/%EF%BB%BFIamforce2%E2%80%93User-manual-MPC-implementation)
 * [Akai APC Mini Mk2](https://github.com/TheKikGen/MPCLiveXplore-libs/wiki/%EF%BB%BFIamforce2%E2%80%93User-manual-APC-Mini-Mk2-implementation)
-* [Akai APC Key 25 Mk2]()
+* [Akai APC Key 25 Mk2](https://github.com/TheKikGen/MPCLiveXplore-libs/wiki/%EF%BB%BFIamforce2%E2%80%93User-manual-APC-Mini-Key-25-Mk2-implementation)
 * [Novation Launchpad Mini Mk3](https://github.com/TheKikGen/MPCLiveXplore-libs/wiki/%EF%BB%BFIamforce2%E2%80%93User-manual-Launchpad-Mini-MK3-implementation)
 * [Novation Launchpad X](https://github.com/TheKikGen/MPCLiveXplore-libs/wiki/%EF%BB%BFIamforce2%E2%80%93User-manual-Launchpad-X-implementation)
 * [The KikGen Labs KIKPAD LPMK3 emulation]()
