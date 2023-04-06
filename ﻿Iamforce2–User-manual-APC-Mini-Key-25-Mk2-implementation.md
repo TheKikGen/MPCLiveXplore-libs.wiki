@@ -7,6 +7,11 @@
 
 |**APC Mini key combination**|**Function**|<p>**Akai Force key or action**</p><p>**(SHIFT Action)**</p>|
 | :-: | :-: | :-: |
+|STOP ALL CLIPS (SSM)|The STOP ALL CLIPS key is reserved to STOP SOLO MUTE MODE (SSM). When holded, the 2 column  lines are shown at the bottom of the pad matrix, so you can select a track and mute/solo/rec arm/stop clip with pads of the second line.  See Force documentation for further informations.  |(none)|
+|SHIFT|Controller shift mode. If SHIFT is pressed while holding the SSM key, the SSM mode is locked|(none)|
+|UP||COPY|
+|SSM + UP|Alternate top/bottom quadran (5x8 top or bottom in the 8x8 Force matrix)|(none)|
+|SHIFT + UP/DOWN/LEFT/RIGHT||UP/DIWN/LEFT/RIGHT|
 |RIGHT (SSM)|The RIGHT key is reserved to STOP SOLO MUTE MODE (SSM). When holded, the 2 column  lines are shown at the bottom of the pad matrix, so you can select a track and mute/solo/rec arm/stop clip with pads of the second line.  See Force documentation for further informations.  |(none)|
 |LEFT||EDIT|
 |DOWN||DELETE|
@@ -29,4 +34,5 @@
 |SSM + NOTE||NOTE|
 |SSM + STOP ALL CLIPS||STOP ALL|
 |SSM + SHIFT|Lock SSM mode||
+|Knobs 1-8||Knobs 1-8|
 
