@@ -94,4 +94,6 @@ When the CC parameter value is :
 
 ## IamForce2 developper Manual:
 
+A special rootfs image base on Armbian Bullseye 21.0 is available [here](https://drive.google.com/drive/u/5/folders/1TbAXYlcs6JQhgtznaCJ_d0AktbDrXtK5). 
+Unzip the rootfs image, and copy it to an sd card. A script to mount the image (tkgl_startdev) is included within the zip file. 
 (TBD)
