@@ -3,7 +3,7 @@
 ## IamForce2 User Manual:
 [![iamforce video](https://img.youtube.com/vi/Ivp53UNk8ck/0.jpg)](https://www.youtube.com/watch?v=Ivp53UNk8ck) 
 
-IamForce allows your MPC to become a Force.  IamForce2 is an entirely rewritten version of the first version of IamForce, and now supports several midi devices with a plugin system.  A new standalone mode is also available if you haven't any external controller. 
+IamForce allows your MPC to become a Force.  IamForce2 is an entirely rewritten version of the first version, and now supports several midi devices with a plugin system.  A new standalone mode is also available if you haven't any external controller. 
 
 IamForce2 does not update your MPC, but prepares and launches an isolated environment for the Force software ONLY from the external SD card. If you remove the card, you will find your MPC as usual at the next boot. However, you must update your MPC to a recent ssh firmware, being provided at the root of the card, so you can update directly from the MPC user interface. If you own a MPC Live mk1 or mk2, IamForce2 can be used unplugged, on battery.
 
