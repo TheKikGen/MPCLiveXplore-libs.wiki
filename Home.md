@@ -94,6 +94,214 @@ When the CC parameter value is :
 
 ## IamForce2 developper Manual:
 
-A special rootfs image base on Armbian Bullseye 21.0 is available [here](https://drive.google.com/drive/u/5/folders/1TbAXYlcs6JQhgtznaCJ_d0AktbDrXtK5). 
-Unzip the rootfs image, and copy it to an sd card. A script to mount the image (tkgl_startdev) is included within the zip file. 
-(TBD)
+A special rootfs image based on Armbian Bullseye 21.0 is available [here](https://drive.google.com/drive/u/5/folders/1TbAXYlcs6JQhgtznaCJ_d0AktbDrXtK5). 
+Unzip the rootfs image, and copy it to an sd card. A script to mount the image (tkgl_startdev) is included within the zip file.
+
+Step by step :
+
+1. Unzip the image. You will get 2 files : the TKDEV rootfs image and the launch script.
+1. boot your MPC/Force, without any sdcard in,  and wait for the usual welcome screen (nb : you need SSH access on your device)
+1. Format a SDCARD with at less 8Gb of capacity (FAT32 or EXT4 are ok). Use TKDEV as label when formating.
+1. Copy the TKDEV image and the tkgl_startdev script on the root directory of your sdcard (FAT32 works).
+1. Cleanly remove the sdcard from your computer and insert the sdcard in your MPC
+1. login with ssh on your MPC, then cd to the root of your sd card : cd /media/TKDEV
+1. Launch the tkgl_startdev script : (./tkgl_startdev) . 
+
+You may need to edit the script to map your context (sdcard label for example. Check the TKGL_PATH and ROOTFS variables).
+Here is the last version of the launch script, including utility functions :
+```
+#!/bin/sh
+
+###############################################################################
+# TheKiGen labs - MPC DEV CHROOT
+###############################################################################
+
+#=============================================================================
+
+# Environment
+
+
+SCRIPT_NAME=$(readlink -f "$0")
+SCRIPT_DIR=$(dirname "$SCRIPT_NAME")
+
+TKGL_PATH=$SCRIPT_DIR
+ROOTFS_IMG="$1"
+MPC_ROOT=$TKGL_PATH/mpcdev
+MPC_PID=$(pidof MPC)
+
+#=============================================================================
+# Helpers
+
+start_mpc()
+{
+    # Start MPC if previously stopped by the script
+    [ "x$MPC_PID" != "x" ] && systemctl start inmusic-mpc
+}
+
+stop_mpc()
+{
+    # Stop MPC if running
+    [ "x$MPC_PID" != "x" ] && systemctl stop inmusic-mpc
+    sleep 2
+
+    # In case MPC did not shut down correctly when asked to do so,
+    # pretend it did, but removing the file that claims MPC crashed.
+    # This is what is officially known as a Terrible Kludge.
+    rm "/media/az01-internal/Settings/MPC/MPC.crashinfo"
+    rm "/media/az01-internal/Settings/MPC/MPC.running"
+}
+
+abort()
+{
+    echo
+    echo "Aborting: $1"
+
+    # Start MPC.
+    start_mpc
+
+    exit 1
+}
+
+find_midi_device()
+{
+    for path in '/dev/snd/by-path/platform-ff500000.usb-usb-0:1.5:1.0' \
+        '/dev/snd/by-path/platform-ff500000.usb-usb-0:1.6:1.0' \
+        '/dev/snd/by-path/platform-ff540000.usb-usb-0:1:1.0'
+    do
+        device=$(readlink -f "$path") || continue
+        card=${device#/dev/snd/controlC}
+        if test -e "/dev/snd/midiC${card}D0"
+        then
+            printf "hw:%d,0,1" "$card"
+            return 0
+        fi
+    done
+
+    return 1
+}
+
+start_dfu_util()
+{
+    # find midi port
+    MIDIPORT=$(find_midi_device) || abort "Failed to find MIDI device"
+
+    # start dfu update mode by playing sysex midi file
+    amidi --port "${MIDIPORT}" --send /usr/share/Akai/SME0/Firmware/${PLATFORM_UPPER}/SysEx/DfuUpdate${PLATFORM_UPPER}.syx || abort "Could not enter in dfu update mode"
+    sleep 2
+}
+
+stop_dfu_util()
+{
+    # find dfu serial
+    DFUSERIAL=$(dfu-util -l | sed -ne '/0x08000000/ s/^.*serial="\([^"]*\)".*$/\1/p')
+
+    rm /tmp/dummy.bin
+    dfu-util -a 0 -S ${DFUSERIAL} -s 0x08000000:leave -U /tmp/dummy.bin || abort "Could not exit of dfu update mode"
+}
+
+# Mount MPC file systems for the chroot
+
+mount_all()
+{
+ 
+  echo "Mounting $ROOTFS_IMG $MPC_ROOT.." 
+  mkdir -p $MPC_ROOT/hroot
+  mount $ROOTFS_IMG $MPC_ROOT
+  
+  mountpoint -- "$MPC_ROOT/hroot"        ||  mount --bind   /        $MPC_ROOT/hroot
+  mountpoint -- "$MPC_ROOT/media"        ||  mount --rbind   /media   $MPC_ROOT/media
+  mountpoint -- "$MPC_ROOT/dev"          ||  mount --bind   /dev     $MPC_ROOT/dev
+  mountpoint -- "$MPC_ROOT/run"          ||  mount --bind   /run     $MPC_ROOT/run
+  mountpoint -- "$MPC_ROOT/tmp"          ||  mount --bind   /tmp     $MPC_ROOT/tmp
+  mountpoint -- "$MPC_ROOT/proc"         ||  mount -t proc  /proc    $MPC_ROOT/proc
+  mountpoint -- "$MPC_ROOT/sys"          ||  mount -t sysfs /sys     $MPC_ROOT/sys
+
+}
+
+
+unmount_all()
+{
+  mountpoint  -- "$MPC_ROOT/sys"   && umount $MPC_ROOT/sys
+  mountpoint  -- "$MPC_ROOT/proc"  && umount $MPC_ROOT/proc
+  mountpoint  -- "$MPC_ROOT/tmp"   && umount $MPC_ROOT/tmp
+  mountpoint  -- "$MPC_ROOT/run"   && umount $MPC_ROOT/run
+  mountpoint  -- "$MPC_ROOT/dev"   && umount $MPC_ROOT/dev
+  mountpoint  --  $MPC_ROOT/media  && umount -R $MPC_ROOT/media
+  #mountpoint  --  $MPC_ROOT/media && umount -R $MPC_ROOT/root/htroot/media
+  mountpoint  -- "$MPC_ROOT/hroot" && umount $MPC_ROOT/hroot
+  umount $MPC_ROOT
+}
+
+
+resize_mpcimg()
+{
+  # resize MPC img to 4G
+  e2fsck -f $MPC_IMG
+  resize2fs $MPC_IMG 4096M
+}
+
+check_rootfsimg() {
+	e2fsck -f $MPC_IMG
+}
+
+chroot_mpc()
+{
+
+  cd $TKGL_PATH
+  chroot $MPC_ROOT  login -f root
+
+}
+
+#=============================================================================
+
+
+if [ "$1" == "" ] ; then
+        echo "Usage : tkgl_start <image name>"
+        exit 0
+fi
+
+# Initialize a clean tkgl environnement
+stop_mpc
+mount_all
+
+# clean strips files
+
+rm /media/tkdev/mpcdev/var/tmp/filmstrips/*
+
+chroot_mpc
+unmount_all
+
+```
+
+Below is an example of the "chrooted" Armbian Bullseye from the Inmusic Linux on a MPC Live : 
+```
+
+root@mpc-live:/media/tkdev# ./tkgl_startdev ./TKDEV-2108-rootfs-bullseye_5.10.60.img
+Mounting ./TKDEV-2108-rootfs-bullseye_5.10.60.img /media/tkdev/mpcdev..
+/media/tkdev/mpcdev/hroot is not a mountpoint
+/media/tkdev/mpcdev/media is not a mountpoint
+/media/tkdev/mpcdev/dev is not a mountpoint
+/media/tkdev/mpcdev/run is not a mountpoint
+/media/tkdev/mpcdev/tmp is not a mountpoint
+/media/tkdev/mpcdev/proc is not a mountpoint
+/media/tkdev/mpcdev/sys is not a mountpoint
+rm: can't remove '/media/tkdev/mpcdev/var/tmp/filmstrips/*': No such file or directory
+ _____ _            _  ___ _     ____              _          _
+|_   _| |__   ___  | |/ (_) | __/ ___| ___ _ __   | |    __ _| |__  ___
+  | | | '_ \ / _ \ | ' /| | |/ / |  _ / _ \ '_ \  | |   / _` | '_ \/ __|
+  | | | | | |  __/ | . \| |   <| |_| |  __/ | | | | |__| (_| | |_) \__ \
+  |_| |_| |_|\___| |_|\_\_|_|\_\\____|\___|_| |_| |_____\__,_|_.__/|___/
+
+Welcome to Armbian 21.08.1 Bullseye with Linux 5.15.89-inmusic-2023-01-18-rt56
+
+System load:   2%             Up time:       9:20
+Memory usage:  3% of 1.97G    IP:        192.168.x.xx
+Usage of /:    30% of 7.8G
+storage/:      24% of 466G    storage temp:  41°C
+
+Last login: Wed Nov 22 21:03:59 UTC 2023 on UNKNOWN
+root@mpc-live:~#
+
+```
+
+
