@@ -303,5 +303,9 @@ Last login: Wed Nov 22 21:03:59 UTC 2023 on UNKNOWN
 root@mpc-live:~#
 
 ```
-
+You will find a make script named "mk" in the root/MPCLiveXplore-libs/src directory.  
+To build mysource.c , just enter "./mk mysource". 
+You can use "nano" as a local editor. Or with FileZilla or WinSCP, and open the file via SSH, with Visual Code or any other.
+You can install any Linux tool you need with the apt-get install command as usual. 
+It is possible to run MPC binaries within this environnement. 3 are provided in the /root (your home) directory (2 for MPC and one MPCFxx for Force).
 
