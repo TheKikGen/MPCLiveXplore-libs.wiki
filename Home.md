@@ -47,6 +47,13 @@ If you are a Windows user, I really recommend to use [WinSCP](https://winscp.net
 
 It is not necessary to download again the smarcard image file.  The bootstrap can be updated directly from the Github repository with the following command line.  Save all your current work before launching that script as the MPC application will be stopped, and the system will reboot at the end of the procedure.  Your doer_list file will be preserved. 
 
+Current version : 
+
+```
+ssh root@(mpc IP) "/media/TKGL_BOOTSTRAP/tkgl_bootstrap_[ProjectData]/scripts/tkgl_update"
+```
+
+Old version (before 19th of November, 2023) :
 ```
 ssh root@(your mpc ip) "sh /media/TKGL_BOOTSTRAP/tkgl_bootstrap_[ProjectData]/modules/mod_bootstrap_update/tkgl_mod_bootstrap_update.sh force"
 ```
